@@ -11,8 +11,8 @@ Use this skill for the repository's paper and patent reading workflow. Follow th
 
 - Paper PDFs: `source-papers/`
 - Patent PDFs: `source-patents/`
-- Paper prompt: `prompts/paper-read.md`
-- Patent prompt: `prompts/patent-read.md`
+- Paper prompt: `agents/paper-read.md`
+- Patent prompt: `agents/patent-read.md`
 - MinerU artifacts: `artifacts/<document-slug>/`
 - Final notes: `reading-notes/<pdf-basename>.md`
 
@@ -20,28 +20,17 @@ Use this skill for the repository's paper and patent reading workflow. Follow th
 
 ### 1. Identify the document and prompt
 
-Inspect the target PDF and its basename. Use `prompts/paper-read.md` for CPU architecture or microarchitecture papers and `prompts/patent-read.md` for patent analysis. Read the selected prompt completely before delegating the summary.
+Inspect the target PDF and its basename. Use `agents/paper-read.md` for CPU architecture or microarchitecture papers and `agents/patent-read.md` for patent analysis. Read the selected prompt completely before delegating the summary.
 
 Choose a stable slug from the PDF basename and create `artifacts/<document-slug>/`. Keep all intermediate MinerU output in that directory.
 
 ### 2. Extract with MinerU
 
-Use the `MinerU Document Extractor` skill.
+Follow the `MinerU Document Extractor` skill and run `mineru-open-api extract` to save the extracted document and associated resources under `artifacts/<document-slug>/`.
 
-Example:
+If the skill is missing, install it from https://github.com/opendatalab/MinerU-Ecosystem/blob/main/skills/SKILL.md. If the CLI is missing, install it with `npm install -g mineru-open-api`.
 
-```bash
-mkdir -p artifacts/<document-slug>
-mineru-open-api extract \
-  "source-papers/<paper>.pdf" \
-  -o "artifacts/<document-slug>/" \
-  -f md,json \
-  --model pipeline \
-  --language en \
-  --timeout 900
-```
-
-If the direct `extract` command cannot run because the CLI or MinerU token is unavailable, report that extraction is blocked and do not silently claim that image resources were produced. Use `flash-extract` only when a text-only fallback is acceptable.
+If `extract` is blocked by a missing MinerU token, stop and explain the cause. Ask the user to provide a token or authorize `flash-extract` as a fallback.
 
 ### 3. Validate the intermediate artifact
 
