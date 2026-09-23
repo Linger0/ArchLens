@@ -14,7 +14,7 @@ Use this skill for the repository's paper and patent reading workflow. Follow th
 - Paper prompt: `agents/paper-read.md`
 - Patent prompt: `agents/patent-read.md`
 - MinerU artifacts: `artifacts/<document-slug>/`
-- Final notes: `reading-notes/<pdf-basename>.md`
+- Final notes: `reading-notes/`
 
 ## Workflow
 
@@ -48,5 +48,7 @@ Delegate the reading task with these inputs:
 2. The MinerU Markdown artifact and its image resources.
 3. The source PDF for spot-checking ambiguous extraction.
 4. The exact final output path under `reading-notes/`.
+
+Use `reading-notes/<pdf-basename>.md` as the default output path, unless the selected prompt specifies a custom filename format; when it does, follow that prompt.
 
 Tell the subagent to write the Markdown file directly, not merely return a draft, and follow the selected prompt completely.

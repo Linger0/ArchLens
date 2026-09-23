@@ -17,6 +17,4 @@ ArchLens is a paper and patent reading project. Its outputs are Markdown notes g
 ## Working Rules
 
 - Use the relevant prompt to create subagents when analyzing a source document.
-- Keep MinerU intermediate results under `artifacts/` and preserve image resources referenced by extracted Markdown.
-- Write final notes under `reading-notes/` using the source PDF basename.
 - When a paper-reading task is delegated to a subagent, wait for the subagent to finish the job.
