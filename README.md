@@ -6,13 +6,13 @@
 
 打开支持 Agent Skills 的客户端，在会话中发送：
 
-> 请从 https://github.com/Linger0/ArchLens 安装全部四个技能和配套脚本到当前项目的 `.agents/skills/` 目录，并检查是否安装成功。
+> 请从 https://github.com/Linger0/ArchLens/tree/main/.agents/skills 安装全部四个技能和配套脚本到当前项目，并检查是否安装成功。
 
 安装完成后，粘贴一段论文原文，试着问：
 
-> 请精读这段论文，解释作者如何降低访存延迟，并指出哪些实验数据支持这一结论。
+> 请精读这段论文，解释作者的主要结论，并指出哪些实验数据支持这一结论。
 
-若客户端需要重新加载技能，请在当前项目开启新会话。处理 PDF 时，按下方的 [MinerU 配置说明](#从-pdf-开始) 准备解析工具。
+处理 PDF 时，按下方的 [MinerU 配置说明](#从-pdf-开始) 准备解析工具。
 
 ## 选择技能
 
@@ -27,8 +27,6 @@
 
 ## 从 PDF 开始
 
-请先将 `/.mineru/` 和 `/outputs/` 加入项目的 `.gitignore`，避免提交本地凭据和解析产物。
-
 MinerU 会将文档发送至远程服务。准备 Python 3.9 或更高版本、Node.js 和 npm，在项目根目录安装并检查 [MinerU CLI](https://mineru.net/ecosystem?tab=cli)。
 
     npm install -g mineru-open-api
@@ -40,7 +38,7 @@ MinerU 会将文档发送至远程服务。准备 Python 3.9 或更高版本、N
 
 然后在会话中指定文件，例如
 
-> `$arch-reading-workflow` 精读 inputs/patent.pdf，结合附图梳理权利要求并保存专利笔记。
+> 用 `arch-reading-workflow` 技能精读 inputs/patent.pdf，结合附图梳理权利要求并保存专利笔记。
 
 ## 可选的 Notion 同步
 
