@@ -4,16 +4,15 @@
 
 ## 快速开始
 
-在支持 Agent Skills 的客户端中打开项目，确保客户端会读取项目下的 `.agents/skills/` 目录。以 Codex 为例，先在终端运行
+打开支持 Agent Skills 的客户端，在会话中发送：
 
-    git clone https://github.com/Linger0/ArchLens.git
-    cd ArchLens
+> 请从 https://github.com/Linger0/ArchLens 安装全部四个技能和配套脚本到当前项目的 `.agents/skills/` 目录，并检查是否安装成功。
 
-在 ArchLens 目录启动新会话，粘贴论文段落并输入
+安装完成后，粘贴一段论文原文，试着问：
 
-> `$paper-read` 请精读下面的论文片段，解释机制如何降低访存延迟，并标出哪些结论还需要实验数据支持。
+> 请精读这段论文，解释作者如何降低访存延迟，并指出哪些实验数据支持这一结论。
 
-直接分析正文只需要对应的精读技能。若要接入已有项目，可将本仓库 `.agents/skills/` 下的四个技能目录一起复制到项目的同名目录，保留相邻结构并重新开启会话。请在目标项目的 `.gitignore` 中加入 `/.mineru/` 和 `/outputs/`。
+若客户端需要重新加载技能，请在当前项目开启新会话。处理 PDF 时，按下方的 [MinerU 配置说明](#从-pdf-开始) 准备解析工具。
 
 ## 选择技能
 
@@ -27,6 +26,8 @@
 将示例路径替换为实际文件路径。工作流直接读取 Markdown 和纯文本。论文笔记写入 `outputs/论文/`，专利笔记写入 `outputs/专利/`，解析结果放在 `outputs/mineru/`。笔记用相对路径引用图片，移动笔记时请一并保留图片和目录结构。
 
 ## 从 PDF 开始
+
+请先将 `/.mineru/` 和 `/outputs/` 加入项目的 `.gitignore`，避免提交本地凭据和解析产物。
 
 MinerU 会将文档发送至远程服务。准备 Python 3.9 或更高版本、Node.js 和 npm，在项目根目录安装并检查 [MinerU CLI](https://mineru.net/ecosystem?tab=cli)。
 

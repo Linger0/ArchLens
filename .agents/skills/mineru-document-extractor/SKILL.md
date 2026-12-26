@@ -1,9 +1,6 @@
 ---
 name: mineru-document-extractor
-description: >
-  使用 MinerU 将 PDF、扫描件、图片、Word、PowerPoint、Excel 和网页转换为 Markdown 或其他支持格式。
-  用于文档文字提取、OCR、表格与公式识别、论文解析、批量转换和网页提取。
-  通过当前工作区专用 CLI 入口执行，token 与输出仅保存在当前工作区。
+description: 使用 MinerU 将 PDF、扫描件、图片、Office 文档和网页转换为 Markdown 等格式。支持 OCR、表格与公式识别、插图提取和批量转换。
 ---
 
 # MinerU Document Extraction with mineru-open-api
@@ -13,15 +10,15 @@ Use the system-installed MinerU CLI through the workspace-specific wrapper to co
 
 ## Installation and workspace isolation
 
-Use the existing system `mineru-open-api` executable resolved from PATH. Do not install a workspace copy, modify the system executable, edit shell profiles, or use the bare CLI directly. Run from the project root. Examples assume a project installation. For other installations use the absolute script paths relative to this skill directory, keeping the project as the working directory:
+Use the existing system `mineru-open-api` executable resolved from PATH. Run all commands through the workspace wrapper. Run from the project root. Examples assume a project installation. For other installations use the absolute script paths relative to this skill directory, keeping the project as the working directory:
 
 ```bash
 python3 -B .agents/skills/mineru-document-extractor/scripts/mineru.py version
 ```
 
-The wrapper sets the CLI's HOME to the workspace root and ignores inherited MinerU token environment variables. Authentication is stored only at `.mineru/config.yaml`; `.mineru/` must be added to the project .gitignore before authentication. Never print or commit the token. Keep extraction outputs inside the workspace. Do not automatically install or upgrade the CLI.
+The wrapper sets the CLI's HOME to the workspace root and ignores inherited MinerU token environment variables. Authentication is stored only at `.mineru/config.yaml`; `.mineru/` must be added to the project .gitignore before authentication. Keep credentials private and save outputs within the workspace.
 
-Document extraction sends input content to the remote MinerU service. Explain this before processing sensitive documents and confirm the user's authorization when needed; do not promise server-side deletion or retention guarantees.
+Document extraction sends input content to the remote MinerU service. Explain this before processing sensitive documents and confirm the user's authorization when needed.
 
 ## Two MinerU extraction modes
 
@@ -56,9 +53,9 @@ Get a token from the MinerU API token management page. In a normal terminal, run
 python3 -B .agents/skills/mineru-document-extractor/scripts/set-token.py
 ```
 
-This passes the token through stdin to the system CLI via the workspace wrapper and saves it with owner-only permissions. Do not place tokens in command-line arguments, chat messages, SKILL.md, or global environment variables. Do not call the bare MinerU CLI for authentication, which would target the real home directory.
+Enter the token exclusively through the hidden terminal prompt. The helper passes it to the wrapper via stdin and stores it with owner-only permissions.
 
-Use the workspace wrapper with `auth --show` for the masked token source. `auth --verify` validates token format only; it does not prove remote API authorization. Never silently replace or remove an existing token.
+Use the wrapper with `auth --show` to check the masked token source. `auth --verify` checks format only. Confirm replacement or removal of existing credentials with the user.
 
 ## Supported input formats
 
@@ -147,7 +144,7 @@ Without `-o`: MinerU result → stdout, progress → stderr. With `-o`: saved to
 - **Use MinerU `extract`** when: user needs non-Markdown formats, VLM model, batch processing, or file exceeds flash-extract limits
 - When user does NOT specify `-o`, generate output directory: `./outputs/mineru/<name>_<hash>/` where `<hash>` = first 6 chars of MD5 of the source path
 - After MinerU `flash-extract` success, append a brief hint about MinerU `extract` upgrade path (once per session)
-- Do not upgrade or modify the system CLI from this workspace. Ask the user to manage the system installation in their own terminal when needed.
+- Have the user manage CLI installation and upgrades in their terminal.
 
 For full CLI reference and troubleshooting, see: https://github.com/opendatalab/MinerU-Ecosystem/tree/main/cli
 
